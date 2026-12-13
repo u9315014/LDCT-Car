@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LDCT 肺篩車 SOP｜SIEMENS SOMATOM go.Top</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (Light / Control-Room Dark Mode)
+       ========================================================================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy: #0f2942;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --teal-text: #0f766e;
+      --orange: #ec6602;
+      --orange-soft: #ffedd5;
+      --orange-border: #fdba74;
+      --orange-text: #9a3412;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fca5a5;
+      --red-text: #991b1b;
+
+      --done-bg: #f0fdf4;
+      --done-border: #bbf7d0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090f1a;
+      --surface: #111b2e;
+      --surface-alt: #17243b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #23324a;
+      --border-strong: #334766;
+
+      --navy: #0b1c30;
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --teal-text: #5eead4;
+      --orange: #f97316;
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --orange-border: rgba(249, 115, 22, 0.45);
+      --orange-text: #fdba74;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.45);
+      --red-text: #fca5a5;
+
+      --done-bg: rgba(16, 185, 129, 0.08);
+      --done-border: rgba(16, 185, 129, 0.25);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--teal-text);
+      font-weight: 600;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       ULTRA-COMPACT SINGLE-LINE HEADER (46px)
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 46px;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .header-sub {
+      display: none;
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.danger {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .icon-btn.danger:hover {
+      background: rgba(220, 38, 38, 0.45);
+    }
+
+    .btn-label {
+      display: none;
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & COMPACT TOOLBAR
+       ========================================================================== */
+    .main-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 10px 36px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Pill Tabs */
+    .tab-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      background: var(--teal);
+      color: #042f2e;
+    }
+
+    /* Utility Mini Toggles */
+    .tool-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-pill {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .mini-pill:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mini-pill.active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--orange-text);
+    }
+
+    .mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .mini-pill.active .mini-dot {
+      background: var(--orange);
+    }
+
+    /* Compact Search Box */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 34px 0 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    /* Horizontal Quick Phase Jump Bar */
+    .phase-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .phase-jump-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal-text);
+    }
+
+    .jump-pill .jp-cnt {
+      font-size: 11px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .jump-pill.all-done .jp-cnt {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+
+    /* ==========================================================================
+       PHASE SECTIONS & STEP CARDS
+       ========================================================================== */
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      scroll-margin-top: 56px;
+    }
+
+    .phase-header {
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .phase-section.collapsed .phase-header {
+      border-bottom: none;
+    }
+
+    .phase-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .phase-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .phase-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .phase-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .phase-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .phase-badge.done {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-text);
+    }
+
+    .chevron {
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+      width: 18px;
+      text-align: center;
+    }
+
+    .phase-section.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .phase-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase-section.collapsed .phase-body {
+      display: none;
+    }
+
+    /* Inline Patient Counter inside Phase 4 Header */
+    .inline-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--orange-border);
+      border-radius: 8px;
+      padding: 2px 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-text);
+    }
+
+    .cnt-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .cnt-btn:hover {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .cnt-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Step Card */
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    .step-card.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .step-card.is-done .step-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .step-card.is-done .step-details {
+      opacity: 0.72;
+    }
+
+    /* Touch-friendly Checkbox */
+    .cb-wrap {
+      padding-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .step-cb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-cb::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      transform: scale(0);
+      transition: 0.12s transform ease-in-out;
+      background-color: #ffffff;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .step-cb:checked {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .step-cb:checked::before {
+      transform: scale(1);
+    }
+
+    .step-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    [data-theme="dark"] .step-num {
+      background: #1e3a5f;
+      color: #e2e8f0;
+    }
+
+    .step-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .step-details {
+      margin-top: 6px;
+      padding-left: 16px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    .step-details li {
+      margin-bottom: 3px;
+    }
+
+    .step-details li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Alert Callout Boxes */
+    .alert-box {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.48;
+      border: 1px solid;
+    }
+
+    .alert-box.red {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .alert-box.orange {
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      color: var(--orange-text);
+    }
+
+    .alert-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Video Link Buttons */
+    .video-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vid-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #ffffff;
+      transition: opacity 0.15s;
+    }
+
+    .vid-btn:hover {
+      opacity: 0.9;
+    }
+
+    .vid-btn.yt {
+      background: #dc2626;
+    }
+
+    .vid-btn.gd {
+      background: #2563eb;
+    }
+
+    /* ==========================================================================
+       QUICK REFERENCE TAB
+       ========================================================================== */
+    .quickref-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .qr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qr-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .qr-head {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qr-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qr-list {
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .qr-list li {
+      margin-bottom: 5px;
+    }
+
+    .qr-compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .qr-subbox {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+    }
+
+    .qr-subbox h4 {
+      font-size: 13.5px;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .qr-subbox ol {
+      padding-left: 18px;
+      color: var(--text-secondary);
+    }
+
+    .qr-subbox ol li {
+      margin-bottom: 3px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 380px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .m-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .m-btn.cancel {
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .m-btn.confirm {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Tablet & Desktop >= 640px)
+       ========================================================================== */
+    @media (min-width: 640px) {
+      body {
+        font-size: 14.5px;
+      }
+      .header-sub {
+        display: inline;
+      }
+      .btn-label {
+        display: inline;
+      }
+      .icon-btn {
+        padding: 0 10px;
+      }
+      .main-wrap {
+        padding: 14px 16px 40px;
+      }
+      .phase-body {
+        padding: 12px;
+        gap: 10px;
+      }
+      .step-card {
+        padding: 12px 14px;
+      }
+      .quickref-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .qr-compare {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       PRINT STYLESHEET (Clean A4 Black-on-White Paper Checklist)
+       ========================================================================== */
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print, .app-header, .toolbar, .video-row, .inline-counter, .chevron, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .main-wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      #checklist-view {
+        display: block !important;
+      }
+      #quickref-view {
+        display: none !important;
+      }
+      .phase-section {
+        border: 1px solid #94a3b8 !important;
+        box-shadow: none !important;
+        margin-bottom: 10px !important;
+        background: #ffffff !important;
+      }
+      .phase-section.collapsed .phase-body {
+        display: flex !important;
+      }
+      .phase-header {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        border-bottom: 1px solid #94a3b8 !important;
+        padding: 6px 10px !important;
+      }
+      .step-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        padding: 7px 10px !important;
+      }
+      .step-cb {
+        width: 15px !important;
+        height: 15px !important;
+        border: 1.5px solid #000000 !important;
+      }
+      .alert-box {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #475569 !important;
+      }
+      .print-doc-head {
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .print-doc-head h1 {
+        font-size: 15pt;
+      }
+      .print-doc-head p {
+        font-size: 9.5pt;
+        margin-top: 2px;
+      }
+      .print-sign {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px solid #000;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10pt;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ultra-Compact Single-Line Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <h1 class="header-title"><span class="header-dot"></span>LDCT 肺篩車 SOP</h1>
+        <span class="header-sub">go.Top · 登設字第1039515號</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-btn" class="icon-btn" title="切換控制室暗色模式" aria-label="切換控制室暗色模式">
+          <span id="theme-icon">🌙</span>
+          <span class="btn-label" id="theme-text">暗色</span>
+        </button>
+        <button type="button" id="print-btn" class="icon-btn" title="列印 / 匯出紙本" aria-label="列印或匯出紙本">
+          <span>🖨️</span>
+          <span class="btn-label">列印</span>
+        </button>
+        <button type="button" id="reset-btn" class="icon-btn danger" title="重置檢核打勾狀態" aria-label="重置檢核打勾狀態">
+          <span>↺</span>
+          <span class="btn-label">重置</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print-Only Header -->
+  <div class="print-only print-doc-head">
+    <h1>車載型電腦斷層掃描儀（LDCT 肺篩車）標準作業工作流程表</h1>
+    <p>機型：SIEMENS SOMATOM go.Top ｜ CT 儀登設字號：登設字第1039515號 ｜ 日期：____/____/____ ｜ 地點：______________</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- Compact Toolbar -->
+    <section class="toolbar no-print">
+      <!-- Row 1: Mode Tabs & Utility Toggles -->
+      <div class="toolbar-row">
+        <div class="tab-group" role="tablist">
+          <button type="button" id="tab-checklist" class="tab-btn active" role="tab" aria-selected="true">📋 流程清單</button>
+          <button type="button" id="tab-quickref" class="tab-btn" role="tab" aria-selected="false">📌 參數速查</button>
+        </div>
+
+        <div class="tool-pills" id="checklist-tools">
+          <button type="button" id="incomplete-btn" class="mini-pill" title="僅顯示尚未勾選的步驟">
+            <span class="mini-dot"></span>
+            <span>未完成</span>
+          </button>
+          <button type="button" id="toggle-all-btn" class="mini-pill" title="全部收合或展開階段">
+            <span id="toggle-all-text">全部收合</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Search Box (Checklist Only) -->
+      <div class="search-box" id="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="搜尋步驟、參數、密碼、固定架、Protocol..." />
+        <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋">✕</button>
+      </div>
+
+      <!-- Row 3: Horizontal Quick Phase Jump Bar (Checklist Only) -->
+      <nav class="phase-jump-bar" id="phase-jump-bar" aria-label="快速階段跳轉">
+        <!-- Rendered by JS -->
+      </nav>
+    </section>
+
+    <!-- View 1: Checklist -->
+    <section id="checklist-view" class="phase-list">
+      <!-- Rendered by JS -->
+    </section>
+
+    <!-- View 2: Quick Reference Card -->
+    <section id="quickref-view" class="quickref-grid hidden">
+      <!-- Card 1 -->
+      <article class="qr-card">
+        <h3 class="qr-head"><span class="qr-num">1</span>環境標準與校正頻率</h3>
+        <ul class="qr-list">
+          <li><strong>檢查室環境</strong>：溫度 <code>18–24℃</code>、濕度 <code>&lt; 70%</code>。</li>
+          <li><strong>每場開機前</strong>：務必執行 <code>Check-up</code>（未做紅 X，完成綠 V）。</li>
+          <li><strong>&gt; 1 小時無檢查</strong>：右上選單補做 <code>Calibration</code>。</li>
+          <li><strong>&gt; 4 小時未使用／移動篩點</strong>：須再度執行一次 <code>Check-up</code>。</li>
+          <li><strong>安全提醒</strong>：執行前 Gantry 內與 Table 上絕不可有雜物，頭架固定器須先卸除。</li>
+        </ul>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="qr-card">
+        <h3 class="qr-head"><span class="qr-num">2</span>Daily QC 檢核基準</h3>
+        <ul class="qr-list">
+          <li><strong>水假體位置</strong>：<code>1 號櫃</code>（用畢務必放回鎖好）。</li>
+          <li><strong>檢查床高度</strong>：使用 Gantry 旁平板移至 <code>Table B</code>。</li>
+          <li><strong>登錄設定</strong>：病人名 <code>日期+DQA</code>、Protocol <code>QC</code>，<code>*</code> 欄位皆必填（例：年齡 50 歲）。</li>
+          <li><strong>量測與假影</strong>：CT 值測第一組第 4 張（<code>ROI 400mm</code>）；假影看細切 <code>0.8mm</code>。</li>
+          <li><strong>異常紅線</strong>：有假影重做一次；仍異常立即 <strong>Call 工程師並暫緩檢查</strong>。</li>
+        </ul>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="qr-card">
+        <h3 class="qr-head"><span class="qr-num">3</span>掃描與傳送紅線</h3>
+        <ul class="qr-list">
+          <li><strong>擺位與配件</strong>：一律<strong>頭進</strong>，<code>3 號櫃</code> 頭架＋手架皆須安裝。</li>
+          <li><strong>協定與語音</strong>：Protocol 選 <code>02_ShowChwan</code>；語音預設<strong>台語</strong>。</li>
+          <li><strong>範圍與劑量</strong>：僅掃 <strong>Whole Lung</strong>（肺尖開始，不含腎上腺／Kidney）；劑量 <code>&lt; 3 mGy</code>。</li>
+          <li><strong>重掃鐵律</strong>：病人有狀況需重做，一律<strong>關閉檢查重新開始</strong>。</li>
+          <li><strong>傳送順序</strong>：<strong>先傳筆電再下病人</strong>！選 <code>第 1~7 + 501</code>（Dose Report）→ <code>CTSCP</code>。</li>
+          <li><strong>密碼與路徑</strong>：雲端／硬碟密碼皆小寫 <code>admin</code>；硬碟燒錄路徑 <code>D/單檢查</code>。</li>
+        </ul>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="qr-card">
+        <h3 class="qr-head"><span class="qr-num">4</span>SOMATOM go 常用功能速查</h3>
+        <ul class="qr-list">
+          <li><strong>範圍框線</strong>：<strong>虛線</strong> = Scan 範圍；<strong>實線</strong> = Recon 範圍。</li>
+          <li><strong>修改資料（Correct）</strong>：改病人／檢查資料點 <code>Results</code> 層；改系列資料點 <code>Series</code> 層。</li>
+          <li><strong>刪除影像（Delete）</strong>：點刪除鈕、右鍵 Delete 或鍵盤 Delete。</li>
+          <li><strong>觀看與後處理</strong>：點選 <code>CT View&amp;GO</code>，可於 Tool Gallery 進行縮放、翻轉、測量。</li>
+          <li><strong>修改 API 語音</strong>：時間軸右鍵 <code>Open edit mode</code> → <code>Instruction Language</code>。</li>
+          <li><strong>CT 儀登設字號</strong>：<code>SIEMENS SOMATOM go.Top,登設字第1039515號</code>。</li>
+        </ul>
+      </article>
+
+      <!-- Card 5: Full Width -->
+      <article class="qr-card full">
+        <h3 class="qr-head"><span class="qr-num">5</span>固定架拆裝與關機順序對照表</h3>
+        <div class="qr-compare">
+          <div class="qr-subbox">
+            <h4>🔓 開機前：拆卸固定架（先床尾 → 再床頭）</h4>
+            <ol>
+              <li><strong>床尾 1</strong>：鬆開兩側扳手（編號 8）→ 拆上框架（編號 7）。</li>
+              <li><strong>床尾 2</strong>：鬆開兩側扳手（編號 2）→ 手輪（編號 4）<strong>向下旋轉</strong>。</li>
+              <li><strong>床尾 3</strong>：鬆開下方扳手（編號 5）→ 移下框架（編號 6）。</li>
+              <li><strong>床頭</strong>：拆兩側螺絲 → 卸下紅色床頭固定器。</li>
+            </ol>
+          </div>
+          <div class="qr-subbox">
+            <h4>🔒 收班時：鎖回與關機（順序絕不可顛倒！）</h4>
+            <ol>
+              <li>檢查床移至 <code>Table A</code>（Position A）高度。</li>
+              <li><strong>先鎖床尾架</strong>：裝下框架 6 鎖扳手 5 → 旋上手輪 4 鎖扳手 2 → 裝上框架 7 鎖扳手 8。</li>
+              <li>點選 <code>Shut Down System</code>，<strong>等牆上開機鈕綠燈完全熄滅</strong>。</li>
+              <li><strong>斷電後</strong>將床推到底 → 鎖回紅色<strong>床頭固定架</strong>。</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Print-Only Signature Footer -->
+    <div class="print-only print-sign">
+      <span>執行醫事放射師：__________________</span>
+      <span>覆核人員：__________________</span>
+      <span>本日總人次：________ 人次</span>
+    </div>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No window.confirm) -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">確認重置本日檢核狀態？</h3>
+      <p class="modal-desc">將清除所有 23 個步驟的打勾紀錄，並將階段四「已檢人次」歸零。確定要重新開始嗎？</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="m-btn cancel">取消</button>
+        <button type="button" id="modal-confirm" class="m-btn confirm">確認重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       DATA: 6 PHASES & 23 STANDARD OPERATING STEPS
+       ========================================================================== */
+    const PHASES = [
+      { id: 'p1', short: '一.出發前', title: '階段一：出發前準備' },
+      { id: 'p2', short: '二.拆架開機', title: '階段二：到場前置作業－拆架與開機' },
+      { id: 'p3', short: '三.暖機QC', title: '階段三：暖機校正、每日品管（Daily QC）與撈單' },
+      { id: 'p4', short: '四.檢查循環', title: '階段四：受檢者檢查循環（每案重複）' },
+      { id: 'p5', short: '五.鎖架關機', title: '階段五：結束檢查、鎖架與關機' },
+      { id: 'p6', short: '六.返院上傳', title: '階段六：返院後作業' }
+    ];
+
+    const STEPS = [
+      // === 階段一（3 步驟） ===
+      {
+        id: 1, phase: 'p1',
+        title: '簽收當日場次清單並上傳雲端',
+        details: [
+          '確認並簽收當日場次清單、上傳雲端，並印出「當日工作清單條碼」（如彰化縣衛生局 LDCT 篩檢車名單）。',
+          '條碼欄位由左至右順序：<code>病歷號</code> ｜ <code>流水號</code> ｜ <code>身分證字號</code>。'
+        ]
+      },
+      {
+        id: 2, phase: 'p1',
+        title: '備妥隨身備份硬碟',
+        details: [
+          '確認隨身硬碟容量充足、傳輸線齊全。',
+          '備忘密碼：上傳雲端與備份隨身硬碟密碼皆為小寫 <code>admin</code>。'
+        ]
+      },
+      {
+        id: 3, phase: 'p1',
+        title: '備妥西門子簡易操作手冊',
+        details: [
+          '確認車上備妥《SIEMENS Healthineers SOMATOM GO SERIES 車載型電腦斷層掃描儀簡易操作手冊》供緊急查閱。'
+        ]
+      },
+
+      // === 階段二（4 步驟） ===
+      {
+        id: 4, phase: 'p2',
+        title: '移除檢查床「床尾」固定器',
+        details: [
+          '依序拆除：1. 鬆開左右兩側扳手（<strong>編號 8</strong>），拆卸上框架（<strong>編號 7</strong>）。',
+          '2. 鬆開左右兩側扳手（<strong>編號 2</strong>），將手輪（<strong>編號 4</strong>）<strong>向下旋轉</strong>。',
+          '3. 鬆開下方扳手（<strong>編號 5</strong>），移除下框架（<strong>編號 6</strong>）。'
+        ],
+        alerts: [
+          { type: 'orange', title: '⚠️ 開機前防呆', text: '務必於開機前確實移除，避免床台移動撞毀！' }
+        ]
+      },
+      {
+        id: 5, phase: 'p2',
+        title: '移除檢查床「床頭」固定器',
+        details: [
+          '鬆開並移除兩側螺絲，將紅色床頭固定器完全卸下。'
+        ],
+        alerts: [
+          { type: 'red', title: '🚨 高度警示', text: '執行暖機前請再次確認頭架處固定器已確實移除！' }
+        ]
+      },
+      {
+        id: 6, phase: 'p2',
+        title: '確認檢查室環境條件與送電狀態',
+        details: [
+          '檢查室溫濕度標準：<strong>溫度 18–24℃</strong>、<strong>濕度 70% 以下</strong>。',
+          '確認外部送電完成、電源線連接妥善。'
+        ]
+      },
+      {
+        id: 7, phase: 'p2',
+        title: '啟動 CT 系統、筆電與除濕機',
+        details: [
+          '按下控制桌側面牆壁上開機鍵（<code>tend</code> 按鈕），可將 CT 系統與電腦同時開啟。',
+          '同步開啟現場筆電與除濕機。'
+        ],
+        videos: [
+          { type: 'yt', label: '各部位確認', url: 'https://youtu.be/XCZ1I5R-DYY' },
+          { type: 'gd', label: '各部位確認 (Drive)', url: 'https://drive.google.com/file/d/1yz4AT-qg36O30AER6WNc6kdXOMTMcKHM/view?usp=drive_link' }
+        ]
+      },
+
+      // === 階段三（6 步驟） ===
+      {
+        id: 8, phase: 'p3',
+        title: '執行系統暖機與校正（Check-up）',
+        details: [
+          '路徑：螢幕主畫面點選 <code>System Check</code>（未做顯示紅 <strong>X</strong>，完成顯示綠 <strong>V</strong>），或點選右上角齒輪選單 → <code>Checkup</code>。',
+          '<strong>重做時機規定</strong>：每次出車抵達篩檢地點掃描前務必執行一次；超過 <strong>1 小時</strong>無檢查須補做 <code>Calibration</code>；超過 <strong>4 小時</strong>未使用機器或當日移動至不同篩檢地點，須再度執行一次 <code>Check-up</code>。'
+        ],
+        alerts: [
+          { type: 'orange', title: '⚠️ 執行前確認', text: '務必確認 <strong>Gantry 內與 Table 上完全無雜物</strong>，且頭架固定器已移除！' }
+        ],
+        videos: [
+          { type: 'yt', label: '執行 Check up', url: 'https://youtu.be/NctszjzsnJs' },
+          { type: 'gd', label: '執行 Check up (Drive)', url: 'https://drive.google.com/file/d/1qKJf4KcOpTMHs1JkOJLSc1BiP0vNQKw5/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 9, phase: 'p3',
+        title: '架設水假體並調整床高（Table B）',
+        details: [
+          '從 <strong>1 號櫃</strong> 取出水假體架設定位（QC 完成後務必放回 1 號櫃並鎖好）。',
+          '使用 Gantry 旁平板，將檢查床移至 <code>Table B</code> 高度。'
+        ],
+        videos: [
+          { type: 'yt', label: '水假體掃描', url: 'https://youtu.be/rw1q79PXP5Q' },
+          { type: 'gd', label: '水假體掃描 (Drive)', url: 'https://drive.google.com/file/d/1vefM-PrbE2gAuIz6JBBFEog2i-s1OMEk/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 10, phase: 'p3',
+        title: '手動登錄 QC 病人並執行掃描',
+        details: [
+          '新增病人名稱：<code>日期+DQA</code>；Protocol 選擇 <code>QC</code>。',
+          '所有標示 <code>*</code> 號欄位皆為必填（Last Name、Patient ID、Date of Birth，例：年齡輸入 50 歲）。'
+        ]
+      },
+      {
+        id: 11, phase: 'p3',
+        title: '檢核影像品質並填寫 QC 日誌',
+        details: [
+          '<strong>CT 值量測</strong>：測量第一組第 4 張，<code>ROI：400mm</code>。',
+          '<strong>假影檢查</strong>：檢視細切那一組（<code>0.8mm</code>）。'
+        ],
+        alerts: [
+          { type: 'red', title: '🚨 異常處置紅線', text: '若發現假影，重新執行一次；若仍存在假影，立即 Call 工程師並<strong>暫緩檢查</strong>，須待工程師排除後方可繼續作業！' }
+        ]
+      },
+      {
+        id: 12, phase: 'p3',
+        title: '安裝條碼掃描器與頭／手架',
+        details: [
+          '從 <strong>3 號櫃</strong> 取出條碼掃描器、頭架與手架並裝妥。'
+        ],
+        alerts: [
+          { type: 'orange', title: '⚠️ 擺位規定', text: '掃描一律採<strong>「頭進」</strong>，頭架與手架兩者皆須安裝（頭架可讓手架保持穩定）。' }
+        ]
+      },
+      {
+        id: 13, phase: 'p3',
+        title: '筆電撈取並匯入衛生局工作清單（Worklist）',
+        details: [
+          '於筆電開啟 Worklist Gate /「CHSB 撈單」程式：點選 <code>1. 查詢</code> → <code>2. 匯入</code>。',
+          '回到 CT Console 確認是否成功撈到 Worklist（平板點按重新整理亦可同步檢視）。'
+        ],
+        videos: [
+          { type: 'yt', label: '匯入病人資料', url: 'https://youtu.be/gr5nKjZw_uE' },
+          { type: 'gd', label: '匯入病人資料 (Drive)', url: 'https://drive.google.com/file/d/19osv46oU3kCi2dNvyoblH6AAIVLTJKWi/view?usp=drive_link' }
+        ]
+      },
+
+      // === 階段四（6 步驟） ===
+      {
+        id: 14, phase: 'p4',
+        title: '受檢者登錄與病人辨識',
+        details: [
+          '在 <code>Scheduler</code> 頁面點選 Update Worklist（重新整理），刷條碼或於 Search area 輸入 Patient ID（或點 Patient Query 查 Patient ID / Accession No）。',
+          '若需手動註冊：點 <code>Register Patient</code>，必填 <code>*</code> 號欄位（Last Name, Patient ID, Date of Birth）。'
+        ],
+        alerts: [
+          { type: 'orange', title: '⚠️ 病人辨識', text: '務必確實執行病人辨識、核對資料無誤後點選 <code>Exam</code> 開始檢查。' }
+        ]
+      },
+      {
+        id: 15, phase: 'p4',
+        title: '選擇 Protocol（02_ShowChwan）與呼吸配合練習',
+        details: [
+          '選取 Protocol：<code>02_ShowChwan</code>（左鍵雙擊或按左下角 <code>OK</code>），於 Topogram task 確認病人姿勢（頭進仰躺）。',
+          '<strong>語音與呼吸練習</strong>：可於平板做呼吸練習，語音預設「<strong>台語</strong>」（平板切換較方便；若於 Console 修改 API 語言，在下方時間軸欲改的 scan 按右鍵 <code>Open edit mode</code> → <code>Instruction Language</code> 下拉選取）。',
+          '<strong>吸氣標準</strong>：引導受檢者用力吸氣至最大（緊繃狀態）、肺部明顯起伏，確認全程閉住氣、胸口與肚子無晃動，配合度確認 OK 才開始掃描。'
+        ],
+        videos: [
+          { type: 'yt', label: '躺床與呼吸 1', url: 'https://youtu.be/sIaDYDu2hmQ' },
+          { type: 'yt', label: '呼吸配合 (Shorts)', url: 'https://youtube.com/shorts/wCW06mkYKSI?feature=share' },
+          { type: 'gd', label: '呼吸練習 (Drive 1)', url: 'https://drive.google.com/file/d/1aOFPeNK52Sr3Pb9-t8mfr6-o2HtyQfKF/view?usp=drive_link' },
+          { type: 'gd', label: '呼吸配合 (Drive 2)', url: 'https://drive.google.com/file/d/1rzw29wyysYqRkJy60ttzYsaN9XEBwcop/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 16, phase: 'p4',
+        title: '執行 Topo 與 Whole Lung 掃描',
+        details: [
+          '按 <code>Confirm</code> → <code>GO</code> 執行 Topo 掃描；取得 Topo 影像後用滑鼠左鍵框選範圍（<strong>虛線 = Scan 範圍</strong>，<strong>實線 = Recon 範圍</strong>）。',
+          '依提示按 <code>GO</code> 及 move table / gantry tilt 執行 Tomo 掃描。'
+        ],
+        alerts: [
+          {
+            type: 'red',
+            title: '🚨 範圍、劑量與重掃紅線',
+            text: '• 範圍僅限 <strong>Whole Lung</strong>，不多掃；自肺尖開始，下緣<strong>不可掃到腎上腺與 Kidney</strong>，上下緣盡量不多切。<br>• <strong>劑量須控制於 3 mGy 以下</strong>。<br>• 若因病人狀況需重掃，<strong>一律關閉本次檢查並重新開始</strong>！'
+          }
+        ],
+        videos: [
+          { type: 'yt', label: '病患一示範', url: 'https://youtu.be/dfy8zk07hvQ' },
+          { type: 'gd', label: '病患一 (Drive)', url: 'https://drive.google.com/file/d/1oBYyqQ79ffrwzdOxKXLiobOKi55vu9iL/view?usp=drive_link' },
+          { type: 'yt', label: '病患二示範', url: 'https://youtu.be/ETnoafWBVBQ' },
+          { type: 'gd', label: '病患二 (Drive)', url: 'https://drive.google.com/file/d/1e8i3mwvOjlPEiZScumEHf8p7jaN5sQR4/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 17, phase: 'p4',
+        title: '檢查影像品質並確認 Recon 結束',
+        details: [
+          '檢視吸閉氣程度及有無 motion 假影。',
+          '務必確認該病人資料夾所有 <code>Reconstruction</code> 組像工作皆已完成，確認無誤後才按 <code>Close</code> 結束檢查。'
+        ],
+        videos: [
+          { type: 'yt', label: '確認 Recon 結束', url: 'https://youtu.be/9Wwn74ZeAAU' },
+          { type: 'gd', label: '確認 Recon (Drive)', url: 'https://drive.google.com/file/d/1vM1LLRdfmJ2N1fA96GcmndElB9HcEAMC/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 18, phase: 'p4',
+        title: 'Console 影像傳送至筆電（先傳再下病人！）',
+        details: [
+          '路徑：<code>Patient Browser</code> → 勾選 <strong>第 1~7 組 + 501</strong> → 點選 <code>Export</code>（待所有組數皆生成後 Export 鈕才會變亮）→ 目的地選 <code>CTSCP</code> → 按 <code>Export</code>。',
+          '傳送完畢後檢查每組後方皆有傳送完成圖示，確保無遺漏。'
+        ],
+        alerts: [
+          { type: 'red', title: '🚨 傳送鐵律', text: '<strong>先完成影像傳送至筆電，才讓病人下床！</strong><br>⚠️ <strong>501 Patient Protocol</strong> 為病人 Dose Report，切勿漏選或選錯！' }
+        ],
+        videos: [
+          { type: 'yt', label: '傳送至臨時電腦', url: 'https://youtu.be/fjouh5vOLTo' },
+          { type: 'gd', label: '傳送至筆電 (Drive)', url: 'https://drive.google.com/file/d/15N6VgTNSv3S-bZi6Hc_XUkb6wRMap1y2/view?usp=drive_link' }
+        ]
+      },
+      {
+        id: 19, phase: 'p4',
+        title: '筆電同步上傳衛生局雲端與備份至隨身硬碟',
+        details: [
+          '<strong>① 上傳衛生局雲端</strong>（密碼：小寫 <code>admin</code>）：搜尋 → 選取病人 → 點 <code>C-store</code> → 進入後再按 <code>C-store</code>。',
+          '<strong>② 備份至隨身硬碟</strong>（密碼：小寫 <code>admin</code>）：開啟匯出影像程式 → 按左上角關閉才會看到 Viewer → 選「燒錄」→ 搜尋 → 選取病人按「加入」→ 確認路徑為 <code>D/單檢查</code> → 按「匯出」。'
+        ],
+        alerts: [
+          { type: 'orange', title: '💡 效率提醒', text: '做完一位就先執行雲端上傳，再叫下一位病人上車，避免收班時大塞車 delay。' }
+        ],
+        videos: [
+          { type: 'yt', label: '傳衛生局雲端', url: 'https://youtu.be/MyBgoqNQ8sk' },
+          { type: 'gd', label: '傳雲端 (Drive)', url: 'https://drive.google.com/file/d/1zNVK8OKNUZ0IiyaNmW_FEUV8Xe71kNQc/view?usp=drive_link' },
+          { type: 'yt', label: '備份硬碟 1', url: 'https://youtu.be/WEuE6Z5IqAo' },
+          { type: 'gd', label: '備份硬碟 1 (Drive)', url: 'https://drive.google.com/file/d/186myivI9Uwb30M65CmPQ7y7nCslwutxJ/view?usp=drive_link' },
+          { type: 'yt', label: '備份硬碟 2', url: 'https://youtu.be/KGdwgdY48WA' },
+          { type: 'gd', label: '備份硬碟 2 (Drive)', url: 'https://drive.google.com/file/d/1Lvv1DIZ60SJ0QN3nheSF2mYQf6eoxHDQ/view?usp=drive_link' }
+        ]
+      },
+
+      // === 階段五（3 步驟） ===
+      {
+        id: 20, phase: 'p5',
+        title: '床台歸位（Table A）→ 鎖床尾架 → 關機斷電 → 鎖床頭架',
+        details: [
+          '1. 所有檢查完成後，先將檢查床移至 <code>Table A</code>（Position A）高度。',
+          '2. <strong>先鎖床尾固定架</strong>（依拆卸反方向：裝下框架 6 鎖扳手 5 → 旋上手輪 4 鎖扳手 2 → 裝上框架 7 鎖扳手 8）。',
+          '3. 於 CT 螢幕點選 <code>Shut Down System</code> 關機斷電，<strong>務必等到牆上開機鈕綠燈完全熄滅</strong>才算斷電完成。',
+          '4. <strong>斷電完成後</strong>，將檢查床推到底，再鎖回「<strong>床頭固定架</strong>」定位！'
+        ],
+        alerts: [
+          { type: 'red', title: '🚨 最關鍵防呆順序', text: '絕對不可顛倒順序！務必「先鎖床尾 → 關機等綠燈熄滅 → 推到底鎖床頭」。' }
+        ]
+      },
+      {
+        id: 21, phase: 'p5',
+        title: '配件收納歸位與門鎖固定',
+        details: [
+          '將頭架、手架、條碼掃描器全數放回 <strong>3 號櫃</strong> 並確實鎖好（水假體確認已鎖於 1 號櫃）。',
+          '將檢查室門內<strong>插梢確實栓上</strong>，避免行車晃動。'
+        ]
+      },
+      {
+        id: 22, phase: 'p5',
+        title: '核對筆電雲端與硬碟資料後再關機',
+        details: [
+          '1. 確認硬碟備份檔案「總人次」與「影像張數」皆正確。',
+          '2. 確認衛生局雲端已上傳「總人次」完全相符。'
+        ],
+        alerts: [
+          { type: 'orange', title: '⚠️ 關機前雙重確認', text: '以上兩項皆確認無誤後，才可關閉筆電！' }
+        ]
+      },
+
+      // === 階段六（返院後作業） ===
+      {
+        id: 23, phase: 'p6',
+        title: '匯入影像至院內系統（AW 工作站 / PACS）並登錄 LDCT',
+        details: [
+          '<strong>方式 A（AW 工作站匯入分派）</strong>：將備份硬碟影像導入院內 AW 工作站，分派至 <code>PACS</code>、<code>NAS</code>、<code>Ti-Lung</code>。',
+          '<strong>方式 B（Weasis 上傳院內 PACS）</strong>：開啟 <code>Weasis</code> → 匯入 DICOM → 本機裝置 → 匯入當日文件夾 → 匯出 DICOM → 點選「全部病患」→ 按匯出。',
+          '<strong>影像核對與系統登錄</strong>：檢查院內 PACS 上每位受檢者影像張數與完整性是否正確；開啟 <code>LDCT 輸入</code> 視窗，填入病歷號碼、姓名、檢查單號、醫事放射師，確認 CT 儀登設字號為 <code>SIEMENS SOMATOM go.Top,登設字第1039515號</code> → 按「存檔」。'
+        ],
+        videos: [
+          { type: 'yt', label: 'AW 工作站與分派', url: 'https://youtu.be/jJ-EWBZLEkY' },
+          { type: 'gd', label: 'AW 工作站 (Drive)', url: 'https://drive.google.com/file/d/1Dfq2HkcXyOv5yAdPM4ERNyy3Czo5PCob/view?usp=drive_link' }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       STATE MANAGEMENT (localStorage)
+       ========================================================================== */
+    const STORAGE_KEY = 'ldct_mobile_ct_sop_v2';
+    const state = {
+      checked: {},
+      collapsed: {},
+      patientCount: 0,
+      theme: 'light',
+      activeTab: 'checklist', // 'checklist' | 'quickref'
+      onlyIncomplete: false,
+      search: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          state.checked = data.checked || {};
+          state.patientCount = typeof data.patientCount === 'number' ? data.patientCount : 0;
+          state.theme = data.theme === 'dark' ? 'dark' : 'light';
+        }
+      } catch (e) {
+        console.error('Load state error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          checked: state.checked,
+          patientCount: state.patientCount,
+          theme: state.theme
+        }));
+      } catch (e) {
+        console.error('Save state error:', e);
+      }
+    }
+
+    /* ==========================================================================
+       UI HELPERS
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('theme-text').textContent = state.theme === 'dark' ? '明亮' : '暗色';
+    }
+
+    /* ==========================================================================
+       RENDER FUNCTIONS
+       ========================================================================== */
+    function renderJumpBar() {
+      const bar = document.getElementById('phase-jump-bar');
+      bar.innerHTML = PHASES.map(p => {
+        const pSteps = STEPS.filter(s => s.phase === p.id);
+        const done = pSteps.filter(s => !!state.checked[s.id]).length;
+        const allDone = done === pSteps.length;
+        return `
+          <button type="button" class="jump-pill ${allDone ? 'all-done' : ''}" data-jump="${p.id}">
+            <span>${p.short}</span>
+            <span class="jp-cnt">${done}/${pSteps.length}</span>
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.jump-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.jump;
+          if (state.collapsed[pid]) {
+            state.collapsed[pid] = false;
+            renderChecklist();
+          }
+          const target = document.getElementById(`sec-${pid}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-view');
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = STEPS.filter(s => {
+        if (state.onlyIncomplete && state.checked[s.id]) return false;
+        if (q) {
+          const blob = [
+            `步驟${s.id}`,
+            s.title,
+            ...(s.details || []),
+            ...(s.alerts || []).map(a => a.title + ' ' + a.text),
+            ...(s.videos || []).map(v => v.label)
+          ].join(' ').toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:28px;margin-bottom:6px;">🔍</div>
+            <strong>找不到符合條件的步驟</strong>
+            <p style="font-size:13px;margin-top:4px;">請嘗試清除搜尋關鍵字或關閉「未完成」篩選。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const activePhases = PHASES.filter(p => filtered.some(s => s.phase === p.id));
+
+      container.innerHTML = activePhases.map(p => {
+        const allInPhase = STEPS.filter(s => s.phase === p.id);
+        const doneCount = allInPhase.filter(s => !!state.checked[s.id]).length;
+        const isAllDone = doneCount === allInPhase.length;
+        const isCollapsed = !!state.collapsed[p.id] && !q;
+        const visibleSteps = filtered.filter(s => s.phase === p.id);
+
+        const counterHtml = p.id === 'p4' ? `
+          <div class="inline-counter" onclick="event.stopPropagation()">
+            <span>已檢</span>
+            <button type="button" class="cnt-btn" id="cnt-dec" aria-label="減少人次">−</button>
+            <span class="cnt-val" id="cnt-val">${state.patientCount}</span>
+            <button type="button" class="cnt-btn" id="cnt-inc" aria-label="增加人次">+</button>
+          </div>
+        ` : '';
+
+        return `
+          <section class="phase-section ${isCollapsed ? 'collapsed' : ''}" id="sec-${p.id}">
+            <div class="phase-header" data-toggle-phase="${p.id}">
+              <div class="phase-header-left">
+                <span class="phase-bar"></span>
+                <h2 class="phase-title">${p.title}</h2>
+              </div>
+              <div class="phase-header-right">
+                ${counterHtml}
+                <span class="phase-badge ${isAllDone ? 'done' : ''}">${doneCount}/${allInPhase.length}</span>
+                <span class="chevron">▼</span>
+              </div>
+            </div>
+            <div class="phase-body">
+              ${visibleSteps.map(renderStep).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      // Bind Phase Collapse
+      container.querySelectorAll('.phase-header').forEach(hdr => {
+        hdr.addEventListener('click', () => {
+          const pid = hdr.dataset.togglePhase;
+          state.collapsed[pid] = !state.collapsed[pid];
+          renderChecklist();
+          updateToggleAllText();
+        });
+      });
+
+      // Bind Checkboxes
+      container.querySelectorAll('.step-cb').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          state.checked[id] = e.target.checked;
+          saveState();
+          renderJumpBar();
+          renderChecklist();
+        });
+      });
+
+      // Bind Phase 4 Inline Counter
+      const dec = document.getElementById('cnt-dec');
+      const inc = document.getElementById('cnt-inc');
+      if (dec) {
+        dec.addEventListener('click', () => {
+          if (state.patientCount > 0) {
+            state.patientCount--;
+            saveState();
+            document.getElementById('cnt-val').textContent = state.patientCount;
+          }
+        });
+      }
+      if (inc) {
+        inc.addEventListener('click', () => {
+          state.patientCount++;
+          saveState();
+          document.getElementById('cnt-val').textContent = state.patientCount;
+        });
+      }
+    }
+
+    function renderStep(step) {
+      const done = !!state.checked[step.id];
+      const detailsHtml = (step.details || []).map(d => `<li>${d}</li>`).join('');
+      const alertsHtml = (step.alerts || []).map(a => `
+        <div class="alert-box ${a.type}">
+          <div class="alert-title">${a.title}</div>
+          <div>${a.text}</div>
+        </div>
+      `).join('');
+      const videosHtml = (step.videos && step.videos.length) ? `
+        <div class="video-row">
+          ${step.videos.map(v => `
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="vid-btn ${v.type}">
+              <span>${v.type === 'yt' ? '▶' : '📁'}</span>
+              <span>${v.label}</span>
+            </a>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <article class="step-card ${done ? 'is-done' : ''}">
+          <div class="cb-wrap">
+            <input type="checkbox" class="step-cb" id="cb-${step.id}" data-id="${step.id}" ${done ? 'checked' : ''} aria-label="完成步驟 ${step.id}" />
+          </div>
+          <div class="step-content">
+            <label for="cb-${step.id}" class="step-head">
+              <span class="step-num">${step.id}</span>
+              <span class="step-title">${step.title}</span>
+            </label>
+            <ul class="step-details">${detailsHtml}</ul>
+            ${alertsHtml}
+            ${videosHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function updateToggleAllText() {
+      const allCollapsed = PHASES.every(p => !!state.collapsed[p.id]);
+      document.getElementById('toggle-all-text').textContent = allCollapsed ? '全部展開' : '全部收合';
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const isChecklist = tab === 'checklist';
+      document.getElementById('tab-checklist').classList.toggle('active', isChecklist);
+      document.getElementById('tab-checklist').setAttribute('aria-selected', isChecklist);
+      document.getElementById('tab-quickref').classList.toggle('active', !isChecklist);
+      document.getElementById('tab-quickref').setAttribute('aria-selected', !isChecklist);
+
+      document.getElementById('checklist-view').classList.toggle('hidden', !isChecklist);
+      document.getElementById('quickref-view').classList.toggle('hidden', isChecklist);
+      document.getElementById('checklist-tools').classList.toggle('hidden', !isChecklist);
+      document.getElementById('search-wrap').classList.toggle('hidden', !isChecklist);
+      document.getElementById('phase-jump-bar').classList.toggle('hidden', !isChecklist);
+    }
+
+    /* ==========================================================================
+       INIT & EVENT LISTENERS
+       ========================================================================== */
+    function init() {
+      loadState();
+      applyTheme();
+      renderJumpBar();
+      renderChecklist();
+
+      // Theme Toggle
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      // Print
+      document.getElementById('print-btn').addEventListener('click', () => {
+        if (state.activeTab !== 'checklist') switchTab('checklist');
+        window.print();
+      });
+
+      // Tabs
+      document.getElementById('tab-checklist').addEventListener('click', () => switchTab('checklist'));
+      document.getElementById('tab-quickref').addEventListener('click', () => switchTab('quickref'));
+
+      // Incomplete Filter
+      const incBtn = document.getElementById('incomplete-btn');
+      incBtn.addEventListener('click', () => {
+        state.onlyIncomplete = !state.onlyIncomplete;
+        incBtn.classList.toggle('active', state.onlyIncomplete);
+        renderChecklist();
+      });
+
+      // Expand / Collapse All
+      document.getElementById('toggle-all-btn').addEventListener('click', () => {
+        const allCollapsed = PHASES.every(p => !!state.collapsed[p.id]);
+        PHASES.forEach(p => { state.collapsed[p.id] = !allCollapsed; });
+        updateToggleAllText();
+        renderChecklist();
+      });
+
+      // Search
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        searchClear.classList.toggle('visible', !!state.search);
+        renderChecklist();
+      });
+      searchClear.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        renderChecklist();
+      });
+
+      // Reset Modal
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('reset-btn').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        state.checked = {};
+        state.patientCount = 0;
+        saveState();
+        renderJumpBar();
+        renderChecklist();
+        modal.classList.remove('open');
+        showToast('已重置所有檢核狀態與人次計數');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
